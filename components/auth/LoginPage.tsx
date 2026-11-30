@@ -214,10 +214,6 @@ export function LoginPage() {
             </Link>
           </p>
 
-          <p className="mt-8 text-center text-xs text-slate-400">
-            Accounts are secured by Neon Auth. Shop data is stored in your Neon
-            Postgres database.
-          </p>
         </div>
       </main>
     </div>

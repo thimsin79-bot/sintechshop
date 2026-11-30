@@ -200,10 +200,6 @@ export function SignupPage() {
             </Link>
           </p>
 
-          <p className="mt-8 text-center text-xs text-slate-400">
-            Accounts are secured by Neon Auth and stored in your Neon Postgres
-            database.
-          </p>
         </div>
       </main>
     </div>
