@@ -5,7 +5,6 @@ import type {
   CustomerDraft,
   Product,
   ProductDraft,
-  PurchaseDraft,
   SaleDraft,
   StockMovement,
   StockMovementDraft,
@@ -232,28 +231,6 @@ export function validateWarranty(
   if (isBlank(form.product)) errors.product = "Select a product";
   if (isBlank(form.serial)) errors.serial = "Serial number is required";
   if (isBlank(form.customer)) errors.customer = "Select a customer";
-
-  return errors;
-}
-
-export function validatePurchase(
-  form: PurchaseDraft,
-  suppliers: Supplier[],
-): FieldErrors<PurchaseDraft> {
-  const errors: FieldErrors<PurchaseDraft> = {};
-
-  if (isBlank(form.supplier)) {
-    errors.supplier = "Select a supplier";
-  } else if (!suppliers.some((supplier) => supplier.name === form.supplier)) {
-    errors.supplier = "Selected supplier is not available";
-  }
-
-  if (!isPositiveInteger(form.items)) {
-    errors.items = "Items must be a whole number of at least 1";
-  }
-  if (!isNonNegative(form.total)) {
-    errors.total = "Total cost must be zero or greater";
-  }
 
   return errors;
 }

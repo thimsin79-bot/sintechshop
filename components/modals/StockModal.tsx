@@ -188,7 +188,7 @@ export function StockModal({
                 value={values.ref}
                 onChange={(event) => setValue("ref", event.target.value)}
                 className={inputClass}
-                placeholder={isIn ? "PO-XXXX" : "INV-XXXX"}
+                placeholder={isIn ? "MANUAL-IN" : "INV-XXXX"}
               />
             </FormField>
           </div>

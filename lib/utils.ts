@@ -60,19 +60,6 @@ export function compareCodesDesc(
   return bStr.localeCompare(aStr);
 }
 
-export function nextPurchaseId(purchases: { id: string }[]): string {
-  const year = new Date().getFullYear();
-  const prefix = `PO-${year}-`;
-  let max = 0;
-  purchases.forEach((item) => {
-    if (String(item.id).startsWith(prefix)) {
-      const last = Number(String(item.id).slice(prefix.length));
-      if (!Number.isNaN(last)) max = Math.max(max, last);
-    }
-  });
-  return prefix + String(max + 1).padStart(3, "0");
-}
-
 export function exportCsv(collection: string, rows: Record<string, unknown>[]) {
   if (!rows.length) return false;
   const headers = Object.keys(rows[0]);

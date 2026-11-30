@@ -266,7 +266,7 @@ export function Header({ onMenuClick, menuOpen = false }: HeaderProps) {
                       You&apos;re all caught up
                     </p>
                     <p className="text-xs text-slate-400 mt-1">
-                      New stock, purchase, and warranty alerts appear here.
+                      New stock and warranty alerts appear here.
                     </p>
                   </div>
                 )}

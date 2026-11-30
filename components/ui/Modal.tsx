@@ -48,7 +48,7 @@ export function Modal({
         role="dialog"
         aria-modal="true"
         className={cn(
-          "bg-white rounded-2xl shadow-2xl w-full mx-3 sm:mx-4 max-h-[90dvh] overflow-y-auto",
+          "bg-slate-900 border border-slate-800 text-slate-100 rounded-2xl shadow-2xl w-full mx-3 sm:mx-4 max-h-[90dvh] overflow-y-auto",
           className,
         )}
       >

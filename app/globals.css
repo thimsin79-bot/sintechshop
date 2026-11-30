@@ -13,58 +13,49 @@
   --color-brand-900: #1e3a8a;
 }
 
+:root {
+  color-scheme: dark;
+}
+
 body {
   font-family: "Inter", system-ui, sans-serif;
+  background-color: #0b0f19;
+  color: #f1f5f9;
 }
 
 .app-background {
   min-height: 100vh;
-  min-height: 100dvh;
-  background-color: #f8fafc;
+  background-color: #0b0f19;
   background-image:
-    radial-gradient(ellipse 80% 60% at 100% 0%, rgba(59, 130, 246, 0.1), transparent 60%),
-    radial-gradient(ellipse 60% 50% at 0% 0%, rgba(139, 92, 246, 0.08), transparent 55%),
-    linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+    radial-gradient(ellipse 80% 60% at 50% -20%, rgba(37, 99, 235, 0.18), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(99, 102, 241, 0.10), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 0% 50%, rgba(14, 165, 233, 0.08), transparent 50%),
+    linear-gradient(180deg, #0b0f19 0%, #070a11 100%);
   background-attachment: fixed;
+  color: #f1f5f9;
 }
 
-.header-dark {
-  background: linear-gradient(90deg, #0b1220 0%, #1e293b 100%);
+.sidebar-link.active {
+  background: linear-gradient(90deg, #2563eb 0%, #1d4ed8 100%);
   color: #ffffff;
-}
-
-.card-dark {
-  background: linear-gradient(135deg, #0b1220 0%, #1e293b 100%);
-  border: 1px solid rgba(148, 163, 184, 0.15);
-  box-shadow: 0 12px 30px -14px rgba(2, 6, 23, 0.6);
-  color: #e2e8f0;
-}
-
-main table thead {
-  background: linear-gradient(90deg, #0b1220 0%, #1e293b 100%);
-}
-
-main table thead th {
-  color: #cbd5e1;
-}
-
-main table thead tr {
-  border-color: rgba(148, 163, 184, 0.2);
-}
-
-.sidebar-link.active,
-.btn-dark-modern {
-  background: linear-gradient(90deg, #0b1220 0%, #1e293b 100%);
-  color: white;
-  box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.15), 0 4px 12px -4px rgba(2, 6, 23, 0.5);
-}
-
-.btn-dark-modern:hover:not(:disabled) {
-  background: linear-gradient(90deg, #0f172a 0%, #334155 100%);
+  box-shadow: 0 4px 14px 0 rgba(37, 99, 235, 0.38);
+  font-weight: 600;
 }
 
 .sidebar-link:hover:not(.active) {
-  background: #f1f5f9;
+  background: rgba(255, 255, 255, 0.06);
+  color: #f8fafc;
+}
+
+.btn-dark-modern {
+  background: linear-gradient(90deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 14px 0 rgba(37, 99, 235, 0.35);
+}
+
+.btn-dark-modern:hover {
+  background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);
+  box-shadow: 0 6px 18px 0 rgba(37, 99, 235, 0.45);
 }
 
 .card-hover {
@@ -73,7 +64,7 @@ main table thead tr {
 
 .card-hover:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.1);
+  box-shadow: 0 12px 28px -5px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
 .fade-in {
@@ -97,16 +88,20 @@ main table thead tr {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #0b0f19;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 3px;
+  background: #1e293b;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
 }
 
 .table-row:hover {
-  background: #f8fafc;
+  background: rgba(255, 255, 255, 0.035);
 }
 
 .badge {
@@ -117,8 +112,81 @@ main table thead tr {
 }
 
 .modal-backdrop {
-  background: rgba(15, 23, 42, 0.5);
-  backdrop-filter: blur(4px);
+  background: rgba(3, 7, 18, 0.82);
+  backdrop-filter: blur(8px);
+}
+
+/* Global Modern Dark overrides for cohesive dark surfaces across all components */
+.app-background .bg-white,
+.modal-backdrop .bg-white {
+  background-color: #0f172a;
+}
+
+.app-background .bg-slate-50,
+.modal-backdrop .bg-slate-50 {
+  background-color: #162032;
+}
+
+.app-background .bg-slate-100,
+.modal-backdrop .bg-slate-100 {
+  background-color: #1e293b;
+}
+
+.app-background .border-slate-100,
+.app-background .border-slate-200,
+.modal-backdrop .border-slate-100,
+.modal-backdrop .border-slate-200 {
+  border-color: #1e293b;
+}
+
+.app-background .border-slate-50,
+.modal-backdrop .border-slate-50 {
+  border-color: #162032;
+}
+
+.app-background .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+.modal-backdrop .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #1e293b;
+}
+
+.app-background .text-slate-900,
+.modal-backdrop .text-slate-900 {
+  color: #f8fafc;
+}
+
+.app-background .text-slate-800,
+.modal-backdrop .text-slate-800 {
+  color: #f1f5f9;
+}
+
+.app-background .text-slate-700,
+.modal-backdrop .text-slate-700 {
+  color: #e2e8f0;
+}
+
+.app-background .text-slate-600,
+.modal-backdrop .text-slate-600 {
+  color: #cbd5e1;
+}
+
+.app-background .text-slate-500,
+.modal-backdrop .text-slate-500 {
+  color: #94a3b8;
+}
+
+.app-background .hover\:bg-slate-50:hover,
+.modal-backdrop .hover\:bg-slate-50:hover {
+  background-color: #162032;
+}
+
+.app-background .hover\:bg-slate-100:hover,
+.modal-backdrop .hover\:bg-slate-100:hover {
+  background-color: #1e293b;
+}
+
+.app-background select option {
+  background-color: #0f172a;
+  color: #f1f5f9;
 }
 
 @media print {
@@ -128,11 +196,13 @@ main table thead tr {
   #print-area,
   #print-area * {
     visibility: visible;
+    color: #0f172a !important;
+    background: #ffffff !important;
   }
   #print-area {
     position: absolute;
     inset: 0;
-    background: white;
+    background: #ffffff !important;
   }
   .no-print {
     display: none !important;

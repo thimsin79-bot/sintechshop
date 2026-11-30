@@ -5,14 +5,14 @@ import Chart from "chart.js/auto";
 import type { ShopData } from "@/lib/types";
 
 const COLORS = [
-  "#2563eb",
-  "#7c3aed",
-  "#059669",
-  "#d97706",
-  "#dc2626",
+  "#3b82f6",
+  "#8b5cf6",
+  "#10b981",
+  "#f59e0b",
+  "#ef4444",
   "#64748b",
-  "#0891b2",
-  "#c026d3",
+  "#06b6d4",
+  "#ec4899",
 ];
 
 export function CategoryChart({
@@ -54,7 +54,8 @@ export function CategoryChart({
             backgroundColor: labels.map(
               (_, index) => COLORS[index % COLORS.length],
             ),
-            borderWidth: 0,
+            borderColor: "#0f172a",
+            borderWidth: 2,
           },
         ],
       },
@@ -62,7 +63,24 @@ export function CategoryChart({
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
-          legend: { position: "bottom", labels: { boxWidth: 12, padding: 15 } },
+          legend: {
+            position: "bottom",
+            labels: {
+              boxWidth: 12,
+              padding: 15,
+              color: "#cbd5e1",
+              font: { family: "Inter, sans-serif", size: 12 },
+            },
+          },
+          tooltip: {
+            backgroundColor: "#0f172a",
+            titleColor: "#f8fafc",
+            bodyColor: "#cbd5e1",
+            borderColor: "#1e293b",
+            borderWidth: 1,
+            padding: 10,
+            cornerRadius: 8,
+          },
         },
         cutout: "65%",
       },
@@ -73,7 +91,7 @@ export function CategoryChart({
 
   if (!hasCompletedSales) {
     return (
-      <div className="relative h-72 flex items-center justify-center text-sm text-slate-500">
+      <div className="relative h-72 flex items-center justify-center text-sm text-slate-400">
         No completed sales yet
       </div>
     );

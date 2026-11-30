@@ -4,7 +4,6 @@ export type PageKey =
   | "categories"
   | "inventory"
   | "suppliers"
-  | "purchasing"
   | "sales"
   | "customers"
   | "warranty"
@@ -38,7 +37,6 @@ export const NAV_SECTIONS: NavSection[] = [
     label: "Procurement",
     items: [
       { key: "suppliers", label: "Suppliers", href: "/suppliers", icon: "fa-truck" },
-      { key: "purchasing", label: "Purchasing", href: "/purchasing", icon: "fa-shopping-cart" },
     ],
   },
   {
@@ -67,7 +65,6 @@ export const PAGE_META: Record<PageKey, { title: string; subtitle: string }> = {
   categories: { title: "Categories", subtitle: "Organize products by category" },
   inventory: { title: "Stock In / Out", subtitle: "Track inventory movements" },
   suppliers: { title: "Suppliers", subtitle: "Manage vendor relationships" },
-  purchasing: { title: "Purchasing", subtitle: "Purchase orders & receiving" },
   sales: { title: "Sales", subtitle: "Invoices and transactions" },
   customers: { title: "Customers", subtitle: "Customer database & history" },
   warranty: { title: "Warranty Tracking", subtitle: "Serial numbers & claims" },

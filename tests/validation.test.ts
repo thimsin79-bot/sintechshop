@@ -4,16 +4,13 @@ import type {
   Customer,
   Product,
   ProductDraft,
-  PurchaseDraft,
   SaleDraft,
   StockMovementDraft,
-  Supplier,
 } from "../lib/types";
 import {
   hasErrors,
   validateLogin,
   validateProduct,
-  validatePurchase,
   validateSale,
   validateSignup,
   validateStockMovement,
@@ -42,17 +39,6 @@ const customer: Customer = {
   orders: 0,
   spent: 0,
   type: "retail",
-};
-
-const supplier: Supplier = {
-  id: 1,
-  name: "Acme Parts",
-  contact: "Sales",
-  email: "sales@acme.test",
-  phone: "+1 555 0200",
-  city: "Austin",
-  products: 0,
-  status: "active",
 };
 
 function draft(overrides: Partial<ProductDraft> = {}): ProductDraft {
@@ -131,25 +117,6 @@ test("validateStockMovement blocks stock-out beyond availability", () => {
   assert.equal(
     validateStockMovement({ ...form, qty: 20 }, [product]).qty,
     "Only 10 units available",
-  );
-});
-
-test("validatePurchase requires a known supplier and positive items", () => {
-  const form: PurchaseDraft = {
-    supplier: supplier.name,
-    items: 3,
-    total: 1500,
-    status: "ordered",
-  };
-
-  assert.equal(hasErrors(validatePurchase(form, [supplier])), false);
-  assert.equal(
-    validatePurchase({ ...form, supplier: "Unknown" }, [supplier]).supplier,
-    "Selected supplier is not available",
-  );
-  assert.equal(
-    validatePurchase({ ...form, items: 0 }, [supplier]).items,
-    "Items must be a whole number of at least 1",
   );
 });
 

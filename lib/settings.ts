@@ -152,19 +152,6 @@ export function buildActivityLog(data: ShopData): ActivityEntry[] {
     });
   });
 
-  data.purchases.forEach((purchase) => {
-    entries.push({
-      id: `purchase-${purchase.id}`,
-      icon: "fa-shopping-cart",
-      color:
-        purchase.status === "received"
-          ? "bg-emerald-50 text-emerald-600"
-          : "bg-blue-50 text-blue-600",
-      title: `Purchase ${purchase.id} ${purchase.status}`,
-      detail: `${purchase.supplier} · ${formatCurrency(purchase.total)}`,
-    });
-  });
-
   data.stockMovements.forEach((movement) => {
     entries.push({
       id: `movement-${movement.id}`,

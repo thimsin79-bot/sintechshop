@@ -78,19 +78,6 @@ export function buildNotifications(data: ShopData): AppNotification[] {
     }
   });
 
-  data.purchases.forEach((purchase) => {
-    if (purchase.status === "received") return;
-    items.push({
-      id: `purchase-${purchase.id}`,
-      title: `Purchase ${purchase.id} awaiting receipt`,
-      detail: `${purchase.supplier} · ${purchase.items} items`,
-      href: "/purchasing",
-      icon: "fa-truck",
-      tone: "info",
-      order: 3,
-    });
-  });
-
   return items.sort(
     (a, b) => a.order - b.order || a.title.localeCompare(b.title),
   );

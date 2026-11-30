@@ -26,26 +26,45 @@ export function SalesChart({ sales }: { sales: ShopData["sales"] }) {
           {
             label: "Sales ($)",
             data: recent.map((sale) => sale.total),
-            borderColor: "#2563eb",
-            backgroundColor: "rgba(37, 99, 235, 0.08)",
+            borderColor: "#3b82f6",
+            backgroundColor: "rgba(59, 130, 246, 0.15)",
             fill: true,
             tension: 0.4,
-            pointBackgroundColor: "#2563eb",
+            pointBackgroundColor: "#3b82f6",
+            pointBorderColor: "#1d4ed8",
             pointRadius: 4,
+            pointHoverRadius: 6,
           },
         ],
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        plugins: { legend: { display: false } },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: "#0f172a",
+            titleColor: "#f8fafc",
+            bodyColor: "#cbd5e1",
+            borderColor: "#1e293b",
+            borderWidth: 1,
+            padding: 10,
+            cornerRadius: 8,
+          },
+        },
         scales: {
           y: {
             beginAtZero: true,
-            grid: { color: "#f1f5f9" },
-            ticks: { callback: (value) => "$" + value },
+            grid: { color: "rgba(255, 255, 255, 0.08)" },
+            ticks: {
+              color: "#94a3b8",
+              callback: (value) => "$" + value,
+            },
           },
-          x: { grid: { display: false } },
+          x: {
+            grid: { display: false },
+            ticks: { color: "#94a3b8" },
+          },
         },
       },
     });
@@ -55,7 +74,7 @@ export function SalesChart({ sales }: { sales: ShopData["sales"] }) {
 
   if (!hasCompletedSales) {
     return (
-      <div className="relative h-64 flex items-center justify-center text-sm text-slate-500">
+      <div className="relative h-64 flex items-center justify-center text-sm text-slate-400">
         No completed sales yet
       </div>
     );

@@ -110,22 +110,6 @@ export function DashboardPage() {
       }
     });
 
-    data.purchases.forEach((purchase) => {
-      if (
-        purchase.id.toLowerCase().includes(q) ||
-        purchase.supplier.toLowerCase().includes(q)
-      ) {
-        found.push({
-          type: "Purchase Order",
-          icon: "fa-shopping-cart",
-          color: "bg-blue-50 text-blue-600",
-          title: purchase.id,
-          subtitle: `${purchase.supplier} · ${formatCurrency(purchase.total)} · ${purchase.status}`,
-          href: "/purchasing",
-        });
-      }
-    });
-
     return found;
   }, [data, query]);
 

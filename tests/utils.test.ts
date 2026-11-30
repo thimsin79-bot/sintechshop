@@ -6,7 +6,6 @@ import {
   formatCurrency,
   initials,
   nextCode,
-  nextPurchaseId,
   cn,
 } from "../lib/utils";
 
@@ -19,14 +18,6 @@ test("nextCode increments the highest numeric suffix", () => {
 
 test("nextCode pads the numeric suffix when requested", () => {
   assert.equal(nextCode("WR-", [{ id: "WR-4" }], 3), "WR-005");
-});
-
-test("nextPurchaseId uses the current year and pads to three digits", () => {
-  const year = new Date().getFullYear();
-  assert.equal(
-    nextPurchaseId([{ id: `PO-${year}-001` }, { id: `PO-${year}-009` }]),
-    `PO-${year}-010`,
-  );
 });
 
 test("compareCodesDesc sorts codes numerically in descending order", () => {

@@ -43,8 +43,8 @@ export function Pagination({
   const pages = pageNumbers(page, totalPages);
 
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-4 border-t border-slate-100">
-      <p className="text-xs text-slate-500">
+    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-4 border-t border-slate-800">
+      <p className="text-xs text-slate-400">
         Showing {startIndex}–{endIndex} of {totalItems} {itemLabel}
       </p>
       <div className="flex items-center gap-1">
@@ -52,7 +52,7 @@ export function Pagination({
           type="button"
           onClick={() => onPageChange(page - 1)}
           disabled={page <= 1}
-          className="px-2.5 py-1.5 text-sm text-slate-600 rounded-lg hover:bg-slate-100 disabled:opacity-40 disabled:hover:bg-transparent"
+          className="px-2.5 py-1.5 text-sm text-slate-300 rounded-lg hover:bg-slate-800 hover:text-white disabled:opacity-40 disabled:hover:bg-transparent transition"
           aria-label="Previous page"
         >
           <i className="fas fa-chevron-left text-xs" />
@@ -61,7 +61,7 @@ export function Pagination({
           value === "..." ? (
             <span
               key={`ellipsis-${index}`}
-              className="px-2 text-sm text-slate-400"
+              className="px-2 text-sm text-slate-500"
             >
               …
             </span>
@@ -71,10 +71,10 @@ export function Pagination({
               type="button"
               onClick={() => onPageChange(value)}
               className={cn(
-                "min-w-8 px-2.5 py-1.5 text-sm rounded-lg transition-colors",
+                "min-w-8 px-2.5 py-1.5 text-sm rounded-lg transition-all",
                 value === page
-                  ? "btn-dark-modern font-medium"
-                  : "text-slate-600 hover:bg-slate-100",
+                  ? "btn-dark-modern font-semibold text-white shadow-sm"
+                  : "text-slate-300 hover:bg-slate-800 hover:text-white",
               )}
               aria-current={value === page ? "page" : undefined}
             >
@@ -86,7 +86,7 @@ export function Pagination({
           type="button"
           onClick={() => onPageChange(page + 1)}
           disabled={page >= totalPages}
-          className="px-2.5 py-1.5 text-sm text-slate-600 rounded-lg hover:bg-slate-100 disabled:opacity-40 disabled:hover:bg-transparent"
+          className="px-2.5 py-1.5 text-sm text-slate-300 rounded-lg hover:bg-slate-800 hover:text-white disabled:opacity-40 disabled:hover:bg-transparent transition"
           aria-label="Next page"
         >
           <i className="fas fa-chevron-right text-xs" />

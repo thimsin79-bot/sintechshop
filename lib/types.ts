@@ -1,6 +1,5 @@
 export type ProductStatus = "active" | "low";
 export type SupplierStatus = "active" | "inactive";
-export type PurchaseStatus = "ordered" | "partial" | "received";
 export type SaleStatus = "completed" | "refunded";
 export type PaymentMethod = "card" | "cash" | "transfer";
 export type CustomerType = "retail" | "wholesale";
@@ -38,15 +37,6 @@ export interface Supplier {
   city: string;
   products: number;
   status: SupplierStatus;
-}
-
-export interface Purchase {
-  id: string;
-  supplierId?: number | null;
-  supplier: string;
-  items: number;
-  total: number;
-  status: PurchaseStatus;
 }
 
 export interface Sale {
@@ -106,7 +96,6 @@ export interface ShopData {
   products: Product[];
   categories: Category[];
   suppliers: Supplier[];
-  purchases: Purchase[];
   sales: Sale[];
   customers: Customer[];
   warranties: Warranty[];
@@ -128,7 +117,6 @@ export type WarrantyDraft = {
   customer: string;
 };
 export type UserDraft = Pick<User, "name" | "email" | "role" | "status">;
-export type PurchaseDraft = Pick<Purchase, "supplier" | "items" | "total" | "status">;
 export type StockMovementDraft = {
   type: StockMovementType;
   productId: number;

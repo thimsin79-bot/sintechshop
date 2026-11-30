@@ -15,7 +15,6 @@ import type {
   CollectionKey,
   CustomerDraft,
   ProductDraft,
-  PurchaseDraft,
   SaleDraft,
   ShopData,
   StockMovementDraft,
@@ -28,7 +27,6 @@ const emptyData: ShopData = {
   products: [],
   categories: [],
   suppliers: [],
-  purchases: [],
   sales: [],
   customers: [],
   warranties: [],
@@ -49,9 +47,6 @@ interface StoreContextValue {
   saveProduct: (draft: ProductDraft, id?: number | null) => void;
   saveCategory: (draft: CategoryDraft, id?: number | null) => void;
   saveSupplier: (draft: SupplierDraft, id?: number | null) => void;
-  createPurchase: (draft: PurchaseDraft) => void;
-  updatePurchase: (id: string, draft: PurchaseDraft) => void;
-  receivePurchase: (id: string) => void;
   createSale: (draft: SaleDraft) => string | null;
   updateSale: (id: string, draft: SaleDraft) => string | null;
   refundSale: (id: string) => void;
@@ -186,27 +181,6 @@ export function DataProvider({ children }: { children: ReactNode }) {
   const saveSupplier = useCallback(
     (draft: SupplierDraft, id?: number | null) => {
       dispatch("saveSupplier", { draft, id: id ?? null });
-    },
-    [dispatch],
-  );
-
-  const createPurchase = useCallback(
-    (draft: PurchaseDraft) => {
-      dispatch("createPurchase", { draft });
-    },
-    [dispatch],
-  );
-
-  const updatePurchase = useCallback(
-    (id: string, draft: PurchaseDraft) => {
-      dispatch("updatePurchase", { id, draft });
-    },
-    [dispatch],
-  );
-
-  const receivePurchase = useCallback(
-    (id: string) => {
-      dispatch("receivePurchase", { id });
     },
     [dispatch],
   );
@@ -396,9 +370,6 @@ export function DataProvider({ children }: { children: ReactNode }) {
         saveProduct,
         saveCategory,
         saveSupplier,
-        createPurchase,
-        updatePurchase,
-        receivePurchase,
         createSale,
         updateSale,
         refundSale,

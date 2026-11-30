@@ -6,7 +6,7 @@ import { useToast } from "@/lib/toast";
 import { secondaryButton } from "@/lib/styles";
 import { exportCsv, formatCurrency } from "@/lib/utils";
 
-type ReportKey = "sales" | "products" | "purchases" | "warranties";
+type ReportKey = "sales" | "products" | "warranties";
 
 export function ReportsPage() {
   const { data } = useData();
@@ -135,13 +135,6 @@ export function ReportsPage() {
             className={secondaryButton}
           >
             <i className="fas fa-file-excel text-emerald-600" /> Inventory Report
-          </button>
-          <button
-            type="button"
-            onClick={() => handleExport("purchases", "Purchase report")}
-            className={secondaryButton}
-          >
-            <i className="fas fa-file-excel text-emerald-600" /> Purchase Report
           </button>
           <button
             type="button"

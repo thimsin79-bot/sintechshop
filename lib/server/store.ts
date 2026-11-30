@@ -6,7 +6,6 @@ import type {
   CustomerDraft,
   ProductDraft,
   ProductStatus,
-  PurchaseDraft,
   SaleDraft,
   ShopData,
   StockMovementDraft,
@@ -14,12 +13,16 @@ import type {
   UserDraft,
   WarrantyDraft,
 } from "@/lib/types";
+import { applyDiscount, compareCodesDesc, nextCode } from "@/lib/utils";
 import {
-  applyDiscount,
-  compareCodesDesc,
-  nextCode,
-  nextPurchaseId,
-} from "@/lib/utils";
+  validateCategory,
+  validateCustomer,
+  validateProduct,
+  validateSupplier,
+  validateUser,
+  validateWarranty,
+  type FieldErrors,
+} from "@/lib/validation";
 
 type Tx = Prisma.TransactionClient;
 
@@ -27,6 +30,93 @@ export class StoreError extends Error {
   constructor(message: string) {
     super(message);
     this.name = "StoreError";
+  }
+}
+
+function guard(
+  condition: boolean,
+  message = "Invalid request data",
+): asserts condition {
+  if (!condition) throw new StoreError(message);
+}
+
+function isObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+/** Rejects malformed payloads with a 400 instead of crashing later. */
+function checkShape(
+  draft: unknown,
+  shape: Record<string, "string" | "number">,
+): void {
+  guard(isObject(draft));
+  for (const [key, type] of Object.entries(shape)) {
+    const value = draft[key];
+    guard(typeof value === type, `Invalid value for "${key}"`);
+    if (type === "number") {
+      guard(Number.isFinite(value as number), `Invalid value for "${key}"`);
+    }
+  }
+}
+
+function oneOf(
+  value: unknown,
+  allowed: readonly string[],
+  label: string,
+): void {
+  guard(
+    typeof value === "string" && allowed.includes(value),
+    `Invalid ${label}`,
+  );
+}
+
+function assertValid<T>(errors: FieldErrors<T>): void {
+  const first = Object.values(errors)[0];
+  if (first) throw new StoreError(String(first));
+}
+
+function isIdConflict(error: unknown): boolean {
+  return (
+    error instanceof Prisma.PrismaClientKnownRequestError &&
+    error.code === "P2002"
+  );
+}
+
+/** Retries an insert whose generated ID may collide with a concurrent request. */
+async function withIdRetry(
+  run: () => Promise<void>,
+  attempts = 3,
+): Promise<void> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      await run();
+      return;
+    } catch (error) {
+      if (!isIdConflict(error) || attempt >= attempts) throw error;
+    }
+  }
+}
+
+/** Manual movements must not reuse a sale ID as their reference. */
+async function assertNotSaleReference(tx: Tx, ref: string): Promise<void> {
+  const value = (ref ?? "").trim();
+  if (!value) return;
+  const sale = await tx.sale.findUnique({ where: { id: value } });
+  if (sale) {
+    throw new StoreError(
+      `Reference ${value} belongs to a sale. Manage it from the Sales page.`,
+    );
+  }
+}
+
+/** Movements created by a sale are edited through the sale, not directly. */
+async function assertNotSaleManaged(tx: Tx, ref: string): Promise<void> {
+  if (!ref) return;
+  const sale = await tx.sale.findUnique({ where: { id: ref } });
+  if (sale) {
+    throw new StoreError(
+      `This movement is managed by sale ${ref}. Edit or refund the sale instead.`,
+    );
   }
 }
 
@@ -76,22 +166,11 @@ async function nextWarrantyId(tx: Tx): Promise<string> {
   return nextCode("WR-", rows);
 }
 
-async function nextPurchaseCode(tx: Tx): Promise<string> {
-  const year = new Date().getFullYear();
-  const prefix = `PO-${year}-`;
-  const rows = await tx.purchase.findMany({
-    where: { id: { startsWith: prefix } },
-    select: { id: true },
-  });
-  return nextPurchaseId(rows);
-}
-
 export async function getShopData(): Promise<ShopData> {
   const [
     products,
     categories,
     suppliers,
-    purchases,
     sales,
     customers,
     warranties,
@@ -104,7 +183,6 @@ export async function getShopData(): Promise<ShopData> {
     }),
     prisma.category.findMany({ orderBy: { id: "asc" } }),
     prisma.supplier.findMany({ orderBy: { id: "asc" } }),
-    prisma.purchase.findMany({ orderBy: { id: "desc" } }),
     prisma.sale.findMany({
       include: { product: { select: { name: true } } },
       orderBy: { id: "desc" },
@@ -114,20 +192,6 @@ export async function getShopData(): Promise<ShopData> {
     prisma.stockMovement.findMany({ orderBy: { id: "desc" } }),
     prisma.user.findMany({ orderBy: { id: "asc" } }),
   ]);
-
-  const supplierItemTotals = new Map<number | string, number>();
-  purchases.forEach((purchase) => {
-    if (purchase.supplierId != null) {
-      supplierItemTotals.set(
-        purchase.supplierId,
-        (supplierItemTotals.get(purchase.supplierId) ?? 0) + purchase.items,
-      );
-    }
-    supplierItemTotals.set(
-      purchase.supplierName,
-      (supplierItemTotals.get(purchase.supplierName) ?? 0) + purchase.items,
-    );
-  });
 
   return {
     products: products.map((product) => ({
@@ -156,19 +220,8 @@ export async function getShopData(): Promise<ShopData> {
       email: supplier.email,
       phone: supplier.phone,
       city: supplier.city,
-      products:
-        supplierItemTotals.get(supplier.id) ??
-        supplierItemTotals.get(supplier.name) ??
-        0,
+      products: supplier.products,
       status: supplier.status as ShopData["suppliers"][number]["status"],
-    })),
-    purchases: [...purchases].sort(compareCodesDesc).map((purchase) => ({
-      id: purchase.id,
-      supplierId: purchase.supplierId,
-      supplier: purchase.supplierName,
-      items: purchase.items,
-      total: num(purchase.total),
-      status: purchase.status as ShopData["purchases"][number]["status"],
     })),
     sales: [...sales].sort(compareCodesDesc).map((sale) => ({
       id: sale.id,
@@ -253,11 +306,7 @@ async function reverseSaleEffects(
 
   const customer = sale.customerId
     ? await tx.customer.findUnique({ where: { id: sale.customerId } })
-    : sale.customerName
-      ? await tx.customer.findFirst({
-          where: { name: { equals: sale.customerName, mode: "insensitive" } },
-        })
-      : null;
+    : null;
 
   if (customer) {
     await tx.customer.update({
@@ -304,9 +353,6 @@ async function deleteRecord(
     case "users":
       await prisma.user.deleteMany({ where: { id: Number(id) } });
       return;
-    case "purchases":
-      await prisma.purchase.deleteMany({ where: { id: String(id) } });
-      return;
     case "sales":
       await prisma.$transaction((tx) => deleteSale(tx, String(id)));
       return;
@@ -325,6 +371,18 @@ async function saveProduct(
   draft: ProductDraft,
   id?: number | null,
 ): Promise<void> {
+  checkShape(draft, {
+    sku: "string",
+    name: "string",
+    category: "string",
+    brand: "string",
+    price: "number",
+    cost: "number",
+    stock: "number",
+    minStock: "number",
+    warranty: "number",
+  });
+  assertValid(validateProduct(draft, [], id));
   const status = productStatus(draft.stock, draft.minStock);
 
   await prisma.$transaction(async (tx) => {
@@ -366,6 +424,17 @@ async function saveCategory(
   draft: CategoryDraft,
   id?: number | null,
 ): Promise<void> {
+  checkShape(draft, { name: "string", description: "string" });
+  assertValid(validateCategory(draft, [], id));
+  const duplicate = await prisma.category.findFirst({
+    where: {
+      name: { equals: draft.name.trim(), mode: "insensitive" },
+      ...(id != null ? { NOT: { id } } : {}),
+    },
+  });
+  if (duplicate) {
+    throw new StoreError("A category with this name already exists");
+  }
   if (id != null) {
     await prisma.category.update({
       where: { id },
@@ -382,9 +451,18 @@ async function saveSupplier(
   draft: SupplierDraft,
   id?: number | null,
 ): Promise<void> {
+  checkShape(draft, {
+    name: "string",
+    contact: "string",
+    email: "string",
+    phone: "string",
+    city: "string",
+    status: "string",
+  });
+  oneOf(draft.status, ["active", "inactive"], "supplier status");
+  assertValid(validateSupplier(draft, [], id));
   await prisma.$transaction(async (tx) => {
     if (id != null) {
-      const previous = await tx.supplier.findUnique({ where: { id } });
       await tx.supplier.update({
         where: { id },
         data: {
@@ -396,12 +474,6 @@ async function saveSupplier(
           status: draft.status,
         },
       });
-      if (previous && previous.name !== draft.name.trim()) {
-        await tx.purchase.updateMany({
-          where: { supplierId: id },
-          data: { supplierName: draft.name.trim() },
-        });
-      }
       return;
     }
 
@@ -419,56 +491,34 @@ async function saveSupplier(
   });
 }
 
-async function createPurchase(draft: PurchaseDraft): Promise<void> {
-  await prisma.$transaction(async (tx) => {
-    const supplierId = await resolveSupplierId(tx, draft.supplier);
-    const id = await nextPurchaseCode(tx);
-    await tx.purchase.create({
-      data: {
-        id,
-        supplierId,
-        supplierName: draft.supplier,
-        items: draft.items,
-        total: draft.total,
-        status: draft.status,
-      },
-    });
+function checkSaleDraft(draft: SaleDraft): number {
+  checkShape(draft, {
+    customerId: "number",
+    productId: "number",
+    qty: "number",
+    discount: "number",
+    payment: "string",
   });
-}
-
-async function updatePurchase(
-  id: string,
-  draft: PurchaseDraft,
-): Promise<void> {
-  await prisma.$transaction(async (tx) => {
-    const supplierId = await resolveSupplierId(tx, draft.supplier);
-    await tx.purchase.update({
-      where: { id },
-      data: {
-        supplierId,
-        supplierName: draft.supplier,
-        items: draft.items,
-        total: draft.total,
-        status: draft.status,
-      },
-    });
-  });
-}
-
-async function receivePurchase(id: string): Promise<void> {
-  await prisma.purchase.update({
-    where: { id },
-    data: { status: "received" },
-  });
-}
-
-async function createSale(draft: SaleDraft): Promise<void> {
+  oneOf(draft.payment, ["card", "cash", "transfer"], "payment method");
+  guard(Number.isInteger(draft.qty), "Quantity must be a whole number");
   if (draft.qty <= 0) throw new StoreError("Quantity must be greater than zero");
   const discount = num(draft.discount);
   if (discount < 0 || discount > 100) {
     throw new StoreError("Discount must be between 0 and 100");
   }
+  return discount;
+}
 
+async function createSale(draft: SaleDraft): Promise<void> {
+  const discount = checkSaleDraft(draft);
+
+  await withIdRetry(() => createSaleOnce(draft, discount));
+}
+
+async function createSaleOnce(
+  draft: SaleDraft,
+  discount: number,
+): Promise<void> {
   await prisma.$transaction(async (tx) => {
     const customer = await tx.customer.findUnique({
       where: { id: draft.customerId },
@@ -533,11 +583,7 @@ async function createSale(draft: SaleDraft): Promise<void> {
 }
 
 async function updateSale(id: string, draft: SaleDraft): Promise<void> {
-  if (draft.qty <= 0) throw new StoreError("Quantity must be greater than zero");
-  const discount = num(draft.discount);
-  if (discount < 0 || discount > 100) {
-    throw new StoreError("Discount must be between 0 and 100");
-  }
+  const discount = checkSaleDraft(draft);
 
   await prisma.$transaction(async (tx) => {
     const sale = await tx.sale.findUnique({ where: { id } });
@@ -646,6 +692,14 @@ async function saveCustomer(
   draft: CustomerDraft,
   id?: number | null,
 ): Promise<void> {
+  checkShape(draft, {
+    name: "string",
+    email: "string",
+    phone: "string",
+    type: "string",
+  });
+  oneOf(draft.type, ["retail", "wholesale"], "customer type");
+  assertValid(validateCustomer(draft, [], id));
   await prisma.$transaction(async (tx) => {
     if (id != null) {
       const previous = await tx.customer.findUnique({ where: { id } });
@@ -688,6 +742,19 @@ async function saveWarranty(
   draft: WarrantyDraft,
   id?: string | null,
 ): Promise<void> {
+  checkShape(draft, { product: "string", serial: "string", customer: "string" });
+  assertValid(validateWarranty(draft));
+  if (id != null) {
+    await saveWarrantyOnce(draft, id);
+    return;
+  }
+  await withIdRetry(() => saveWarrantyOnce(draft, null));
+}
+
+async function saveWarrantyOnce(
+  draft: WarrantyDraft,
+  id?: string | null,
+): Promise<void> {
   await prisma.$transaction(async (tx) => {
     const product = draft.productId
       ? await tx.product.findUnique({ where: { id: draft.productId } })
@@ -725,6 +792,14 @@ async function claimWarranty(id: string): Promise<void> {
 }
 
 async function saveUser(draft: UserDraft, id?: number | null): Promise<void> {
+  checkShape(draft, {
+    name: "string",
+    email: "string",
+    role: "string",
+    status: "string",
+  });
+  oneOf(draft.status, ["active", "inactive"], "user status");
+  assertValid(validateUser(draft, [], id));
   if (id != null) {
     await prisma.user.update({
       where: { id },
@@ -762,9 +837,17 @@ async function recordStock(
   qty: number,
   ref: string,
 ): Promise<void> {
+  oneOf(type, ["in", "out"], "movement type");
+  guard(
+    typeof qty === "number" && Number.isInteger(qty),
+    "Quantity must be a whole number",
+  );
+  guard(typeof productId === "number", "Select a product");
   if (qty <= 0) throw new StoreError("Quantity must be greater than zero");
+  ref = typeof ref === "string" ? ref.trim() : "";
 
   await prisma.$transaction(async (tx) => {
+    await assertNotSaleReference(tx, ref);
     const product = await tx.product.findUnique({ where: { id: productId } });
     if (!product) throw new StoreError("Select a product");
     if (type === "out" && product.stock < qty) {
@@ -796,6 +879,15 @@ async function updateStockMovement(
   id: number,
   draft: StockMovementDraft,
 ): Promise<void> {
+  checkShape(draft, {
+    type: "string",
+    productId: "number",
+    qty: "number",
+    ref: "string",
+    user: "string",
+  });
+  oneOf(draft.type, ["in", "out"], "movement type");
+  guard(Number.isInteger(draft.qty), "Quantity must be a whole number");
   if (draft.qty <= 0) {
     throw new StoreError("Quantity must be greater than zero");
   }
@@ -803,6 +895,8 @@ async function updateStockMovement(
   await prisma.$transaction(async (tx) => {
     const movement = await tx.stockMovement.findUnique({ where: { id } });
     if (!movement) throw new StoreError("Stock movement not found");
+    await assertNotSaleManaged(tx, movement.ref);
+    await assertNotSaleReference(tx, draft.ref);
 
     const product = await tx.product.findUnique({
       where: { id: draft.productId },
@@ -870,17 +964,21 @@ async function deleteStockMovement(id: number): Promise<void> {
   await prisma.$transaction(async (tx) => {
     const movement = await tx.stockMovement.findUnique({ where: { id } });
     if (!movement) return;
+    await assertNotSaleManaged(tx, movement.ref);
 
     if (movement.productId) {
       const product = await tx.product.findUnique({
         where: { id: movement.productId },
       });
       if (product) {
-        const stock = Math.max(
-          0,
+        const stock =
           product.stock +
-            (movement.type === "in" ? -movement.qty : movement.qty),
-        );
+          (movement.type === "in" ? -movement.qty : movement.qty);
+        if (stock < 0) {
+          throw new StoreError(
+            `Cannot delete: ${product.name} would drop below zero stock`,
+          );
+        }
         await tx.product.update({
           where: { id: product.id },
           data: { stock, status: productStatus(stock, product.minStock) },
@@ -920,18 +1018,6 @@ export async function handleStoreAction(
         payload.draft as SupplierDraft,
         payload.id as number | null | undefined,
       );
-      return;
-    case "createPurchase":
-      await createPurchase(payload.draft as PurchaseDraft);
-      return;
-    case "updatePurchase":
-      await updatePurchase(
-        payload.id as string,
-        payload.draft as PurchaseDraft,
-      );
-      return;
-    case "receivePurchase":
-      await receivePurchase(payload.id as string);
       return;
     case "createSale":
       await createSale(payload.draft as SaleDraft);

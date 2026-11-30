@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { SupplierModal } from "@/components/modals/SupplierModal";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { Pagination } from "@/components/ui/Pagination";
@@ -15,7 +14,6 @@ import type { Supplier, SupplierStatus } from "@/lib/types";
 export function SuppliersPage() {
   const { data, deleteRecord } = useData();
   const { showToast } = useToast();
-  const router = useRouter();
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<"" | SupplierStatus>("");
   const [editing, setEditing] = useState<Supplier | null | undefined>(
@@ -39,22 +37,6 @@ export function SuppliersPage() {
     10,
     `${query.trim().toLowerCase()}|${statusFilter}`,
   );
-
-  const supplierStats = new Map<
-    string | number,
-    { orders: number; products: number }
-  >();
-  data.purchases.forEach((purchase) => {
-    const keys = [purchase.supplierId, purchase.supplier].filter(
-      (k): k is string | number => k != null,
-    );
-    keys.forEach((key) => {
-      const current = supplierStats.get(key) ?? { orders: 0, products: 0 };
-      current.orders += 1;
-      current.products += purchase.items;
-      supplierStats.set(key, current);
-    });
-  });
 
   function handleDelete() {
     if (!deleting) return;
@@ -119,10 +101,6 @@ export function SuppliersPage() {
             </thead>
             <tbody>
               {pagination.pageItems.map((supplier) => {
-                const stats = supplierStats.get(supplier.id) ?? supplierStats.get(supplier.name) ?? {
-                  orders: 0,
-                  products: supplier.products ?? 0,
-                };
                 return (
                   <tr
                     key={supplier.id}
@@ -149,14 +127,9 @@ export function SuppliersPage() {
                     </td>
                     <td className="px-5 py-3.5">{supplier.city}</td>
                     <td className="px-5 py-3.5">
-                      <div className="flex items-center gap-1.5">
-                        <span className="badge bg-slate-100 text-slate-700 font-medium">
-                          {stats.products} items
-                        </span>
-                        <span className="text-xs text-slate-400">
-                          ({stats.orders} {stats.orders === 1 ? "order" : "orders"})
-                        </span>
-                      </div>
+                      <span className="badge bg-slate-100 text-slate-700 font-medium">
+                        {supplier.products} items
+                      </span>
                     </td>
                   <td className="px-5 py-3.5">
                     <span
@@ -170,13 +143,6 @@ export function SuppliersPage() {
                     </span>
                   </td>
                   <td className="px-5 py-3.5 text-right whitespace-nowrap">
-                    <button
-                      type="button"
-                      onClick={() => router.push("/purchasing")}
-                      className="text-xs text-brand-600 font-medium hover:underline mr-3"
-                    >
-                      Orders
-                    </button>
                     <button
                       type="button"
                       onClick={() => setEditing(supplier)}
