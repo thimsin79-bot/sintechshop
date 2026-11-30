@@ -11,21 +11,21 @@ const TONE: Record<
   { dot: string; text: string; surface: string; icon: string }
 > = {
   checking: {
-    dot: "bg-amber-400",
-    text: "text-amber-400",
-    surface: "bg-amber-500/15 text-amber-400 border border-amber-500/30",
+    dot: "bg-amber-500",
+    text: "text-amber-700",
+    surface: "bg-amber-50 text-amber-700 border border-amber-200",
     icon: "fa-circle-notch fa-spin",
   },
   connected: {
-    dot: "bg-emerald-400",
-    text: "text-emerald-400",
-    surface: "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30",
+    dot: "bg-emerald-500",
+    text: "text-emerald-700",
+    surface: "bg-emerald-50 text-emerald-700 border border-emerald-200",
     icon: "fa-database",
   },
   disconnected: {
-    dot: "bg-rose-400",
-    text: "text-rose-400",
-    surface: "bg-rose-500/15 text-rose-400 border border-rose-500/30",
+    dot: "bg-rose-500",
+    text: "text-rose-700",
+    surface: "bg-rose-50 text-rose-700 border border-rose-200",
     icon: "fa-triangle-exclamation",
   },
 };
@@ -46,7 +46,7 @@ export function DatabaseStatusPill({ className }: { className?: string }) {
       onClick={() => void refresh()}
       title={message}
       className={cn(
-        "inline-flex items-center gap-2 rounded-full border border-slate-800 bg-slate-900/90 px-3 py-1.5 text-xs font-medium transition hover:bg-slate-800",
+        "inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium transition hover:bg-slate-100",
         tone.text,
         className,
       )}
@@ -66,7 +66,7 @@ export function DatabaseStatusPill({ className }: { className?: string }) {
       </span>
       <span>{LABEL[status]}</span>
       {status === "connected" && latencyMs !== null ? (
-        <span className="text-slate-400">· {latencyMs} ms</span>
+        <span className="text-slate-500">· {latencyMs} ms</span>
       ) : null}
     </button>
   );
@@ -79,14 +79,14 @@ export function DatabaseStatusCard({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "bg-slate-900/90 rounded-2xl p-5 border border-slate-800 shadow-sm backdrop-blur-sm",
+        "bg-white rounded-2xl p-5 border border-slate-200 shadow-sm",
         className,
       )}
     >
       <div className="flex items-start justify-between mb-4">
         <div>
-          <h3 className="font-semibold text-slate-100">Database Status</h3>
-          <p className="text-xs text-slate-400">
+          <h3 className="font-semibold text-slate-900">Database Status</h3>
+          <p className="text-xs text-slate-500">
             Live connection to Neon Postgres
           </p>
         </div>
@@ -100,7 +100,7 @@ export function DatabaseStatusCard({ className }: { className?: string }) {
         </div>
       </div>
 
-      <div className="flex items-center gap-3 p-3 rounded-xl border border-slate-800 bg-slate-950/60">
+      <div className="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50">
         <span className="relative flex h-2.5 w-2.5">
           <span
             className={cn("relative inline-flex h-2.5 w-2.5 rounded-full", tone.dot)}
@@ -110,12 +110,12 @@ export function DatabaseStatusCard({ className }: { className?: string }) {
           <p className={cn("text-sm font-medium", tone.text)}>
             {LABEL[status]}
           </p>
-          <p className="text-xs text-slate-400 truncate" title={message}>
+          <p className="text-xs text-slate-500 truncate" title={message}>
             {message}
           </p>
         </div>
         {status === "connected" && latencyMs !== null ? (
-          <span className="text-xs font-semibold text-slate-400">
+          <span className="text-xs font-semibold text-slate-500">
             {latencyMs} ms
           </span>
         ) : null}
@@ -125,7 +125,7 @@ export function DatabaseStatusCard({ className }: { className?: string }) {
         <button
           type="button"
           onClick={() => void refresh()}
-          className="inline-flex items-center gap-2 text-xs font-medium text-brand-400 hover:text-brand-300 transition"
+          className="inline-flex items-center gap-2 text-xs font-medium text-brand-600 hover:text-brand-700 transition"
         >
           <i className="fas fa-rotate" /> Refresh
         </button>

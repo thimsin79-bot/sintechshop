@@ -20,7 +20,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.className} app-background text-slate-100 antialiased`}>
+      <body className={`${inter.className} app-background text-slate-900 antialiased`}>
         <AuthProvider>
           <CompanyProvider>
             <ToastProvider>

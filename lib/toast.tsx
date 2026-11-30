@@ -41,8 +41,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           message ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       >
-        <div className="bg-slate-900 text-white px-5 py-3 rounded-xl shadow-lg flex items-center gap-3 text-sm">
-          <i className="fas fa-check-circle text-emerald-400" />
+        <div className="bg-white text-slate-900 border border-slate-200 px-5 py-3 rounded-xl shadow-lg flex items-center gap-3 text-sm">
+          <i className="fas fa-check-circle text-emerald-600" />
           <span>{message ?? ""}</span>
         </div>
       </div>

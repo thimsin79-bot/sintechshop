@@ -14,48 +14,47 @@
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
   font-family: "Inter", system-ui, sans-serif;
-  background-color: #0b0f19;
-  color: #f1f5f9;
+  background-color: #f8fafc;
+  color: #0f172a;
 }
 
 .app-background {
   min-height: 100vh;
-  background-color: #0b0f19;
+  background-color: #f8fafc;
   background-image:
-    radial-gradient(ellipse 80% 60% at 50% -20%, rgba(37, 99, 235, 0.18), transparent 70%),
-    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(99, 102, 241, 0.10), transparent 60%),
-    radial-gradient(ellipse 50% 40% at 0% 50%, rgba(14, 165, 233, 0.08), transparent 50%),
-    linear-gradient(180deg, #0b0f19 0%, #070a11 100%);
+    radial-gradient(ellipse 80% 60% at 50% -20%, rgba(59, 130, 246, 0.08), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(139, 92, 246, 0.06), transparent 60%),
+    linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
   background-attachment: fixed;
-  color: #f1f5f9;
+  color: #0f172a;
 }
 
 .sidebar-link.active {
-  background: linear-gradient(90deg, #2563eb 0%, #1d4ed8 100%);
-  color: #ffffff;
-  box-shadow: 0 4px 14px 0 rgba(37, 99, 235, 0.38);
+  background: #eff6ff;
+  color: #1d4ed8;
+  box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.12);
   font-weight: 600;
 }
 
 .sidebar-link:hover:not(.active) {
-  background: rgba(255, 255, 255, 0.06);
-  color: #f8fafc;
+  background: #f1f5f9;
+  color: #0f172a;
 }
 
-.btn-dark-modern {
-  background: linear-gradient(90deg, #2563eb 0%, #1d4ed8 100%);
+.btn-primary-modern {
+  background: #2563eb;
   color: #ffffff;
-  box-shadow: 0 4px 14px 0 rgba(37, 99, 235, 0.35);
+  box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.25);
 }
 
-.btn-dark-modern:hover {
-  background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);
-  box-shadow: 0 6px 18px 0 rgba(37, 99, 235, 0.45);
+.btn-primary-modern:hover {
+  background: #1d4ed8;
+  box-shadow: 0 6px 16px -2px rgba(37, 99, 235, 0.32);
 }
 
 .card-hover {
@@ -64,7 +63,7 @@ body {
 
 .card-hover:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px -5px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 28px -10px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(226, 232, 240, 0.9);
 }
 
 .fade-in {
@@ -88,20 +87,20 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0b0f19;
+  background: #f1f5f9;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #cbd5e1;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #94a3b8;
 }
 
 .table-row:hover {
-  background: rgba(255, 255, 255, 0.035);
+  background: rgba(15, 23, 42, 0.04);
 }
 
 .badge {
@@ -112,81 +111,8 @@ body {
 }
 
 .modal-backdrop {
-  background: rgba(3, 7, 18, 0.82);
-  backdrop-filter: blur(8px);
-}
-
-/* Global Modern Dark overrides for cohesive dark surfaces across all components */
-.app-background .bg-white,
-.modal-backdrop .bg-white {
-  background-color: #0f172a;
-}
-
-.app-background .bg-slate-50,
-.modal-backdrop .bg-slate-50 {
-  background-color: #162032;
-}
-
-.app-background .bg-slate-100,
-.modal-backdrop .bg-slate-100 {
-  background-color: #1e293b;
-}
-
-.app-background .border-slate-100,
-.app-background .border-slate-200,
-.modal-backdrop .border-slate-100,
-.modal-backdrop .border-slate-200 {
-  border-color: #1e293b;
-}
-
-.app-background .border-slate-50,
-.modal-backdrop .border-slate-50 {
-  border-color: #162032;
-}
-
-.app-background .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
-.modal-backdrop .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
-  border-color: #1e293b;
-}
-
-.app-background .text-slate-900,
-.modal-backdrop .text-slate-900 {
-  color: #f8fafc;
-}
-
-.app-background .text-slate-800,
-.modal-backdrop .text-slate-800 {
-  color: #f1f5f9;
-}
-
-.app-background .text-slate-700,
-.modal-backdrop .text-slate-700 {
-  color: #e2e8f0;
-}
-
-.app-background .text-slate-600,
-.modal-backdrop .text-slate-600 {
-  color: #cbd5e1;
-}
-
-.app-background .text-slate-500,
-.modal-backdrop .text-slate-500 {
-  color: #94a3b8;
-}
-
-.app-background .hover\:bg-slate-50:hover,
-.modal-backdrop .hover\:bg-slate-50:hover {
-  background-color: #162032;
-}
-
-.app-background .hover\:bg-slate-100:hover,
-.modal-backdrop .hover\:bg-slate-100:hover {
-  background-color: #1e293b;
-}
-
-.app-background select option {
-  background-color: #0f172a;
-  color: #f1f5f9;
+  background: rgba(15, 23, 42, 0.35);
+  backdrop-filter: blur(4px);
 }
 
 @media print {

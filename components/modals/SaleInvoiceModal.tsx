@@ -35,7 +35,7 @@ export function SaleInvoiceModal({
               <img
                 src={profile.logo}
                 alt={`${profile.name} logo`}
-                className="w-11 h-11 rounded-lg object-contain bg-slate-900 border border-slate-800 shrink-0"
+                className="w-11 h-11 rounded-lg object-contain bg-slate-50 border border-slate-200 shrink-0"
               />
             ) : (
               <div className="w-11 h-11 rounded-lg bg-brand-600 text-white flex items-center justify-center shrink-0">
@@ -126,7 +126,7 @@ export function SaleInvoiceModal({
           <button
             type="button"
             onClick={onClose}
-            className="w-full sm:w-auto px-4 py-2 text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800 rounded-lg transition"
+            className="w-full sm:w-auto px-4 py-2 text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition"
           >
             Close
           </button>

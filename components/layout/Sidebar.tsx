@@ -28,17 +28,17 @@ export function Sidebar({ open, onNavigate }: SidebarProps) {
       id="app-sidebar"
       aria-label="Sidebar"
       className={cn(
-        "w-64 shrink-0 bg-slate-950/95 border-r border-slate-800 flex-col shadow-xl z-40 backdrop-blur-md",
+        "w-64 shrink-0 bg-white border-r border-slate-200 flex-col shadow-sm z-40",
         open ? "flex fixed inset-y-0 left-0 lg:static" : "hidden lg:flex",
       )}
     >
-      <div className="p-5 border-b border-slate-800">
+      <div className="p-5 border-b border-slate-200">
         <div className="flex items-center gap-3">
           {profile.logo ? (
             <img
               src={profile.logo}
               alt={`${profile.name} logo`}
-              className="w-10 h-10 rounded-xl object-contain bg-slate-900 border border-slate-800"
+              className="w-10 h-10 rounded-xl object-contain bg-slate-50 border border-slate-200"
             />
           ) : (
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center text-white shadow-lg shadow-brand-500/30">
@@ -46,15 +46,15 @@ export function Sidebar({ open, onNavigate }: SidebarProps) {
             </div>
           )}
           <div className="min-w-0">
-            <h1 className="font-bold text-lg leading-tight text-white truncate">
+            <h1 className="font-bold text-lg leading-tight text-slate-900 truncate">
               {profile.name}
             </h1>
-            <p className="text-xs text-slate-400">Inventory System</p>
+            <p className="text-xs text-slate-500">Inventory System</p>
           </div>
           <button
             type="button"
             onClick={onNavigate}
-            className="ml-auto p-2 text-slate-400 hover:text-slate-200 lg:hidden"
+            className="ml-auto p-2 text-slate-500 hover:text-slate-900 lg:hidden"
             aria-label="Close navigation"
           >
             <i className="fas fa-times" />
@@ -68,7 +68,7 @@ export function Sidebar({ open, onNavigate }: SidebarProps) {
       >
         {NAV_SECTIONS.map((section) => (
           <div key={section.label}>
-            <p className="px-3 text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-2 mt-4 first:mt-0">
+            <p className="px-3 text-[10px] font-semibold text-slate-500 uppercase tracking-wider mb-2 mt-4 first:mt-0">
               {section.label}
             </p>
             {section.items.map((item) => {
@@ -81,7 +81,7 @@ export function Sidebar({ open, onNavigate }: SidebarProps) {
                   aria-current={active ? "page" : undefined}
                   className={cn(
                     "sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all",
-                    active ? "active" : "text-slate-300 hover:text-white",
+                    active ? "active" : "text-slate-600 hover:text-slate-900",
                   )}
                 >
                   <i className={`fas ${item.icon} w-5 text-center`} />
@@ -93,22 +93,22 @@ export function Sidebar({ open, onNavigate }: SidebarProps) {
         ))}
       </nav>
 
-      <div className="p-4 border-t border-slate-800">
+      <div className="p-4 border-t border-slate-200">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-full bg-brand-600/25 text-brand-400 border border-brand-500/30 flex items-center justify-center font-semibold text-sm">
+          <div className="w-9 h-9 rounded-full bg-brand-50 text-brand-700 border border-brand-100 flex items-center justify-center font-semibold text-sm">
             {initials(user?.name ?? "Admin User")}
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-medium text-slate-200 truncate">
+            <p className="text-sm font-medium text-slate-800 truncate">
               {user?.name ?? "Admin User"}
             </p>
-            <p className="text-xs text-slate-400 truncate" title={user?.role}>
+            <p className="text-xs text-slate-500 truncate" title={user?.role}>
               {user?.username ?? "admin"}
             </p>
           </div>
           <button
             type="button"
-            className="text-slate-400 hover:text-rose-400 transition"
+            className="text-slate-500 hover:text-rose-600 transition"
             title="Logout"
             aria-label="Log out"
             onClick={handleLogout}

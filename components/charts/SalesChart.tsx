@@ -43,10 +43,10 @@ export function SalesChart({ sales }: { sales: ShopData["sales"] }) {
         plugins: {
           legend: { display: false },
           tooltip: {
-            backgroundColor: "#0f172a",
-            titleColor: "#f8fafc",
-            bodyColor: "#cbd5e1",
-            borderColor: "#1e293b",
+            backgroundColor: "#ffffff",
+            titleColor: "#0f172a",
+            bodyColor: "#475569",
+            borderColor: "#e2e8f0",
             borderWidth: 1,
             padding: 10,
             cornerRadius: 8,
@@ -55,15 +55,15 @@ export function SalesChart({ sales }: { sales: ShopData["sales"] }) {
         scales: {
           y: {
             beginAtZero: true,
-            grid: { color: "rgba(255, 255, 255, 0.08)" },
+            grid: { color: "rgba(15, 23, 42, 0.08)" },
             ticks: {
-              color: "#94a3b8",
+              color: "#64748b",
               callback: (value) => "$" + value,
             },
           },
           x: {
             grid: { display: false },
-            ticks: { color: "#94a3b8" },
+            ticks: { color: "#64748b" },
           },
         },
       },
@@ -74,7 +74,7 @@ export function SalesChart({ sales }: { sales: ShopData["sales"] }) {
 
   if (!hasCompletedSales) {
     return (
-      <div className="relative h-64 flex items-center justify-center text-sm text-slate-400">
+      <div className="relative h-64 flex items-center justify-center text-sm text-slate-500">
         No completed sales yet
       </div>
     );

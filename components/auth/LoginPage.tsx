@@ -64,7 +64,7 @@ export function LoginPage() {
   return (
     <div className="min-h-dvh bg-transparent">
       <main className="flex min-h-dvh items-center justify-center px-6 py-12">
-        <div className="w-full max-w-md">
+        <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
           <div className="fade-in text-center">
             {profile.logo ? (
               <img
@@ -195,7 +195,7 @@ export function LoginPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="btn-dark-modern inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+              className="btn-primary-modern inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
             >
               <i
                 className={`fas ${submitting ? "fa-circle-notch fa-spin" : "fa-right-to-bracket"}`}

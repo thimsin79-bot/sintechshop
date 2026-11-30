@@ -54,7 +54,7 @@ export function CategoryChart({
             backgroundColor: labels.map(
               (_, index) => COLORS[index % COLORS.length],
             ),
-            borderColor: "#0f172a",
+            borderColor: "#ffffff",
             borderWidth: 2,
           },
         ],
@@ -68,15 +68,15 @@ export function CategoryChart({
             labels: {
               boxWidth: 12,
               padding: 15,
-              color: "#cbd5e1",
+              color: "#475569",
               font: { family: "Inter, sans-serif", size: 12 },
             },
           },
           tooltip: {
-            backgroundColor: "#0f172a",
-            titleColor: "#f8fafc",
-            bodyColor: "#cbd5e1",
-            borderColor: "#1e293b",
+            backgroundColor: "#ffffff",
+            titleColor: "#0f172a",
+            bodyColor: "#475569",
+            borderColor: "#e2e8f0",
             borderWidth: 1,
             padding: 10,
             cornerRadius: 8,
@@ -91,7 +91,7 @@ export function CategoryChart({
 
   if (!hasCompletedSales) {
     return (
-      <div className="relative h-72 flex items-center justify-center text-sm text-slate-400">
+      <div className="relative h-72 flex items-center justify-center text-sm text-slate-500">
         No completed sales yet
       </div>
     );

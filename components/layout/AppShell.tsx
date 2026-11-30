@@ -37,8 +37,8 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   if (!ready || !user || !dataReady) {
     return (
-      <div className="flex h-dvh items-center justify-center bg-transparent">
-        <div className="flex flex-col items-center gap-3 text-slate-400">
+      <div className="flex h-dvh items-center justify-center bg-slate-50">
+        <div className="flex flex-col items-center gap-3 text-slate-500">
           <i className="fas fa-circle-notch fa-spin text-2xl text-brand-500" />
           <p className="text-sm">Loading workspace...</p>
         </div>
@@ -52,7 +52,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <button
           type="button"
           aria-label="Close navigation"
-          className="fixed inset-0 z-30 bg-slate-900/50 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-30 bg-slate-900/20 backdrop-blur-sm lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       ) : null}

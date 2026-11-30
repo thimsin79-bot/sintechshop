@@ -220,32 +220,32 @@ export function DashboardPage() {
           label="Total Products"
           value={String(totalProducts)}
           note="In catalog"
-          noteClass="text-emerald-400"
+          noteClass="text-emerald-600"
           icon="fa-box"
-          iconClass="bg-white/10 text-brand-300"
+          iconClass="bg-brand-50 text-brand-600"
         />
         <StatCard
           label="Low Stock Alerts"
           value={String(lowStockProducts.length)}
           note="Needs restocking"
-          valueClass="text-amber-400"
+          valueClass="text-amber-600"
           icon="fa-exclamation-triangle"
-          iconClass="bg-amber-500/15 text-amber-300"
+          iconClass="bg-amber-50 text-amber-600"
         />
         <StatCard
           label="Total Sales"
           value={formatCurrency(totalSales)}
           note="Completed invoices"
-          noteClass="text-emerald-400"
+          noteClass="text-emerald-600"
           icon="fa-dollar-sign"
-          iconClass="bg-emerald-500/15 text-emerald-300"
+          iconClass="bg-emerald-50 text-emerald-600"
         />
         <StatCard
           label="Inventory Value"
           value={formatCurrency(totalStockValue)}
           note="At cost price"
           icon="fa-warehouse"
-          iconClass="bg-violet-500/15 text-violet-300"
+          iconClass="bg-violet-50 text-violet-600"
         />
       </div>
 
@@ -415,8 +415,8 @@ function StatCard({
   label,
   value,
   note,
-  valueClass = "text-white",
-  noteClass = "text-slate-400",
+  valueClass = "text-slate-900",
+  noteClass = "text-slate-500",
   icon,
   iconClass,
 }: {
@@ -429,10 +429,10 @@ function StatCard({
   iconClass: string;
 }) {
   return (
-    <div className="card-dark rounded-2xl p-5 card-hover">
+    <div className="bg-white border border-slate-200 shadow-sm rounded-2xl p-5 card-hover">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-sm text-slate-400 font-medium">{label}</p>
+          <p className="text-sm text-slate-500 font-medium">{label}</p>
           <p className={`text-2xl font-bold mt-1 ${valueClass}`}>{value}</p>
           <p className={`text-xs mt-1 ${noteClass}`}>
             <i className="fas fa-arrow-up mr-1" />

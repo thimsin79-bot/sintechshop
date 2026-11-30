@@ -10,7 +10,7 @@ interface FormActionsProps {
 }
 
 const variantClass: Record<FormActionVariant, string> = {
-  primary: "btn-dark-modern transition",
+  primary: "btn-primary-modern transition",
   success: "bg-emerald-600 hover:bg-emerald-700",
   danger: "bg-rose-600 hover:bg-rose-700",
 };
@@ -26,7 +26,7 @@ export function FormActions({
       <button
         type="button"
         onClick={onCancel}
-        className="w-full sm:w-auto px-4 py-2 text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800 rounded-lg transition"
+        className="w-full sm:w-auto px-4 py-2 text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition"
       >
         {cancelLabel}
       </button>
